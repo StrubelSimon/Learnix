@@ -1,0 +1,16 @@
+
+{
+    quiz:String,
+    description:string,
+    user:refernce
+    questions:[
+        {
+            question: String,
+            hint:string,
+            answers:[{
+                answer:string,
+                isCorrect:bool
+            }] 
+        }
+    ]
+}

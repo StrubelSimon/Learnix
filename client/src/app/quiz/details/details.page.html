@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="backButton()">
+        <ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{quizName}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-list [inset]="true" mode="ios" lines="inset">
+
+    <ion-list-header mode="ios" lines="full">
+      <ion-label>Questions</ion-label>
+    </ion-list-header>
+
+    <ion-item *ngFor="let question of questions; let i = index" button>
+      <ion-label>{{question.question}}</ion-label>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-icon aria-hidden="true" name="alert-circle-outline" slot="start" color="danger"></ion-icon>
+      <ion-label>No quizzes yet</ion-label>
+    </ion-item>
+
+  </ion-list>
+
+
+
+  <ion-fab slot="fixed" horizontal="end" vertical="bottom">
+    <ion-fab-button (click)="openModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

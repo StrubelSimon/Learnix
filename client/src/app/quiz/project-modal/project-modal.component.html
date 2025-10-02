@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+
+  <form [formGroup]="form">
+
+    <ion-list [inset]="true" mode="ios" lines="inset">
+      <ion-item [class.invalid]="form.get('quiz')?.invalid && form.get('quiz')?.touched">
+        <ion-input label="Quiz name" labelPlacement="floating" formControlName="quiz"
+          placeholder="e.g. SAP Generative AI Developer" required></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-list [inset]="true" mode="ios" lines="inset">
+      <ion-item>
+        <ion-textarea label="Description" labelPlacement="floating" placeholder=""
+          formControlName="description"></ion-textarea>
+      </ion-item>
+    </ion-list>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="confirm()" [strong]="true">Save</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

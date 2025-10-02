@@ -1,0 +1,46 @@
+name: dtustatistic
+services:
+  mongodb:
+    image: mongo:4.4.29
+    container_name: dtustatistic-database
+    command:
+      - --storageEngine
+      - wiredTiger
+      - --auth
+    volumes:
+      - /volume1/docker/compose/DTUstatistic/mongodb/data:/data:rw
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PW}
+      TZ: Europe/Berlin
+    ports:
+      - "8112:27017"
+    restart: unless-stopped
+    networks:
+      - network
+  api:
+    image: dtu-statistic-api:latest
+    container_name: dtustatistic-api
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - API_OPENDTU=${API_OPENDTU}
+      - TZ=Europe/Berlin
+    ports:
+      - "8111:8080"
+    restart: unless-stopped
+    networks:
+      - network
+  client:
+    image: dtu-statistic-client:latest
+    container_name: dtustatistic-client
+    command: nginx -g 'daemon off;'
+    environment:
+      - TZ=Europe/Berlin
+    ports:
+      - "8110:80"
+    restart: unless-stopped
+    networks:
+      - network
+networks:
+  network:
+    driver: bridge
